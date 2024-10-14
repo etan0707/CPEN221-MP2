@@ -19,7 +19,7 @@ public interface Graph<V extends Vertex, E extends Edge<V>> {
     Set<V> getVertices();
     Set<E> getEdges();
     Set<E> getEdges(V v);
-    Map<V, E> getNeighbour(V v);
+    Map<V, E> getNeighbours(V v);
 
     /* === TASK 3 === */
     double pathCost(List<V> path, PathCostType costType);
