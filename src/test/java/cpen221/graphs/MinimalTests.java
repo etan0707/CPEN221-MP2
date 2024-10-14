@@ -17,7 +17,7 @@ public class MinimalTests {
         Edge<Vertex> e2 = new Edge<>(v2, v3, 7);
         Edge<Vertex> e3 = new Edge<>(v1, v4, 9);
 
-        Graph<Vertex, Edge<Vertex>> g = new AdjacencyListGraph<>();
+        AdjacencyListGraph<Vertex, Edge<Vertex>> g = new AdjacencyListGraph<>();
         g.addVertex(v1);
         g.addVertex(v2);
         g.addVertex(v3);
