@@ -14,16 +14,18 @@ public class AdjacencyListGraph<V extends Vertex, E extends Edge<V>>
     final private Set<V> vertices = new HashSet<>();
     final private Set<E> edges = new HashSet<>();
 
+    final private Map<V, Set<V>> adjacencyList = new HashMap<>();
+
     /* === TASK 1 === */
 
     @Override
     public boolean hasVertex(V v) {
-        return vertices.contains(v);
+        return adjacencyList.containsKey(v);
     }
 
     public boolean addVertex(V v) {
         if (!hasVertex(v)) {
-            vertices.add(v);
+            adjacencyList.put(v, new HashSet<>());
             return true;
         }
         return false;
@@ -31,25 +33,33 @@ public class AdjacencyListGraph<V extends Vertex, E extends Edge<V>>
 
     @Override
     public boolean hasEdge(E e) {
-        return edges.contains(e);
+        if (!hasVertex(e.v1()) || !hasVertex(e.v2())) {
+            return false;
+        }
+        return adjacencyList.get(e.v1()).contains(e.v2());
     }
 
     @Override
     public boolean hasEdge(V v1, V v2) {
-        for (E edge : edges) {
-            if (edge.distinctVertex(v1) == (v2)){
-                return true;
-            }
+        if (!hasVertex(v1) && !hasVertex(v2)) {
+            return false;
         }
-        return false;
+        return adjacencyList.get(v1).contains(v2);
     }
 
+    /**
+     *
+     * @param e both vertices in e must exist in adjacencyList
+     * @return
+     */
     public boolean addEdge(E e) {
-        if (!hasEdge(e) && hasVertex(e.v1()) && hasVertex(e.v2())) {
-            edges.add(e);
-            return true;
+        if (!hasVertex(e.v1()) || !hasVertex(e.v2()) || hasEdge(e)) {
+            return false;
         }
-        return false;
+        edges.add(e);
+        adjacencyList.get(e.v1()).add(e.v2());
+        adjacencyList.get(e.v2()).add(e.v1());
+        return true;
     }
 
     @Override
@@ -57,7 +67,6 @@ public class AdjacencyListGraph<V extends Vertex, E extends Edge<V>>
         if (!hasEdge(v1, v2)) {
             return 0;
         }
-
         for (E edge : edges) {
             if (edge.distinctVertex(v1) == v2) {
                 return edge.length();
@@ -90,19 +99,19 @@ public class AdjacencyListGraph<V extends Vertex, E extends Edge<V>>
 
     @Override
     public Set<V> getVertices() {
-        return this.vertices;
+        return adjacencyList.keySet();
     }
 
     @Override
     public Set<E> getEdges() {
-        return this.edges;
+        return edges;
     }
 
     @Override
     public Set<E> getEdges(V v) {
         Set<E> edgeSet = new HashSet<>();
 
-        for (E edge : this.edges) {
+        for (E edge : edges) {
             if (edge.v1().equals(v) || edge.v2().equals(v)) {
                 edgeSet.add(edge);
             }
@@ -114,7 +123,7 @@ public class AdjacencyListGraph<V extends Vertex, E extends Edge<V>>
     public Map<V, E> getNeighbours(V v) {
         Map<V, E> neighbours = new HashMap<>();
 
-        for (E edge : this.edges) {
+        for (E edge : edges) {
             if (edge.v1().equals(v)) {
                 neighbours.put(edge.v2(), edge);
             }
