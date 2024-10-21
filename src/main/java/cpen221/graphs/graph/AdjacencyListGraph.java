@@ -1,30 +1,183 @@
 package cpen221.graphs.graph;
 
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
 // TODO: Add documentation (Task 2)
 public class AdjacencyListGraph<V extends Vertex, E extends Edge<V>>
         implements Graph<V, E> {
      // TODO: Implement this type using an adjacency list representation
 
+    final private Set<V> vertices = new HashSet<>();
+    final private Set<E> edges = new HashSet<>();
+
     /* === TASK 1 === */
+
+    @Override
+    public boolean hasVertex(V v) {
+        return vertices.contains(v);
+    }
+
     public boolean addVertex(V v) {
+        if (!hasVertex(v)) {
+            vertices.add(v);
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public boolean hasEdge(E e) {
+        return edges.contains(e);
+    }
+
+    @Override
+    public boolean hasEdge(V v1, V v2) {
+        for (E edge : edges) {
+            if (edge.distinctVertex(v1) == (v2)){
+                return true;
+            }
+        }
         return false;
     }
 
     public boolean addEdge(E e) {
+        if (!hasEdge(e) && hasVertex(e.v1()) && hasVertex(e.v2())) {
+            edges.add(e);
+            return true;
+        }
         return false;
+    }
+
+    @Override
+    public double edgeLength(V v1, V v2) {
+        if (!hasEdge(v1, v2)) {
+            return 0;
+        }
+
+        for (E edge : edges) {
+            if (edge.distinctVertex(v1) == v2) {
+                return edge.length();
+            }
+        }
+        return 0;
+    }
+
+    @Override
+    public double edgeLengthSum() {
+        double sum = 0;
+        for (E edge : edges) {
+            sum += edge.length();
+        }
+        return sum;
+    }
+
+    @Override
+    public E getEdge(V v1, V v2) {
+        if (!hasEdge(v1, v2)) {
+            return null;
+        }
+        for (E edge : edges) {
+            if (edge.distinctVertex(v1) == v2) {
+                return edge;
+            }
+        }
+        return null;
+    }
+
+    @Override
+    public Set<V> getVertices() {
+        return this.vertices;
+    }
+
+    @Override
+    public Set<E> getEdges() {
+        return this.edges;
+    }
+
+    @Override
+    public Set<E> getEdges(V v) {
+        Set<E> edgeSet = new HashSet<>();
+
+        for (E edge : this.edges) {
+            if (edge.v1().equals(v) || edge.v2().equals(v)) {
+                edgeSet.add(edge);
+            }
+        }
+        return edgeSet;
+    }
+
+    @Override
+    public Map<V, E> getNeighbours(V v) {
+        Map<V, E> neighbours = new HashMap<>();
+
+        for (E edge : this.edges) {
+            if (edge.v1().equals(v)) {
+                neighbours.put(edge.v2(), edge);
+            }
+            if (edge.v2().equals(v)) {
+                neighbours.put(edge.v1(), edge);
+            }
+        }
+        return neighbours;
+    }
+
+    @Override
+    public double pathCost(List<V> path, PathCostType costType) {
+        return 0;
+    }
+
+    @Override
+    public List<V> minimumCostPath(V source, V sink, PathCostType costType) {
+        return List.of();
+    }
+
+    @Override
+    public double getDiameter(PathCostType costType) {
+        return 0;
+    }
+
+    @Override
+    public V getCenter(PathCostType costType) {
+        return null;
+    }
+
+    @Override
+    public Set<Set<V>> getComponents() {
+        return Set.of();
     }
 
     /* === TASK 2 === */
     public boolean removeEdge(E e) {
+        if (!hasEdge(e)) {
+            return false;
+        }
+        else {
+            edges.remove(e);
+        }
         return false;
     }
 
     public boolean removeEdge(V v1, V v2) {
+
+        for (E edge : edges) {
+            if (edge.distinctVertex(v1) == (v2)){
+                edges.remove(edge);
+                return true;
+            }
+        }
         return false;
     }
 
     public boolean removeVertex(V v) {
-        return false;
+        if (!hasVertex(v)) {
+            return false;
+        }
+        vertices.remove(v);
+        return true;
     }
 
 }
