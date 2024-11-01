@@ -26,6 +26,8 @@ public class TestSuite {
         Vertex v2 = new Vertex(1);
         AdjacencyListGraph<Vertex, Edge<Vertex>> testGraph = new AdjacencyListGraph<>();
         testGraph.addVertex(v1);
+
+
         assertFalse(testGraph.addVertex(v2));
     }
     @Test
