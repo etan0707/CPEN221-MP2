@@ -276,7 +276,6 @@ public class AdjacencyListGraph<V extends Vertex, E extends Edge<V>>
             nextVertex = path.get(ref.indexOf(currentVertex));
             nextIndex = ref.indexOf(nextVertex);
 
-
         }
         Collections.reverse(reconstructedPath);
 
@@ -317,7 +316,7 @@ public class AdjacencyListGraph<V extends Vertex, E extends Edge<V>>
                         if(cost[currentIndex] + currentEdge.length() < cost[index] || cost[ref.indexOf(vertex)] == 0) {
 
                             path.set(index, currentVertex);
-                            cost[index] = cost[ref.indexOf(currentVertex)] + currentEdge.length();
+                            cost[index] = cost[currentIndex] + currentEdge.length();
                         }
 
                     }

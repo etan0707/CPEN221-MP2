@@ -157,7 +157,7 @@ public class AdjacencyMatrixTests {
 
 
     @Test
-    public void matrix(){
+    public void minimum_path_cost_1(){
 
 
         Vertex v1 = new Vertex(1);
@@ -166,11 +166,11 @@ public class AdjacencyMatrixTests {
         Vertex v4 = new Vertex(4);
         Vertex v5 = new Vertex(5);
 
-        Edge<Vertex> e1 = new Edge<>(v1, v2);
-        Edge<Vertex> e2 = new Edge<>(v1, v3);
-        Edge<Vertex> e3 = new Edge<>(v1, v5);
-        Edge<Vertex> e4 = new Edge<>(v2, v4);
-        Edge<Vertex> e5 = new Edge<>(v4, v5);
+        Edge<Vertex> e1 = new Edge<>(v1, v2, 5);
+        Edge<Vertex> e2 = new Edge<>(v1, v4, 9);
+        Edge<Vertex> e3 = new Edge<>(v2, v5, 1);
+        Edge<Vertex> e4 = new Edge<>(v2, v3, 7);
+        Edge<Vertex> e5 = new Edge<>(v4, v5, 1);
 
         Set<Edge<Vertex>> edgeSet = Set.of(e1,e2,e3,e4,e5);
         Set<Vertex> vertexSet = Set.of(v1,v2,v3,v4,v5);
@@ -178,7 +178,51 @@ public class AdjacencyMatrixTests {
 
         AdjacencyMatrixGraph<Vertex, Edge<Vertex>> g = new AdjacencyMatrixGraph<>(vertexSet, edgeSet);
 
-        System.out.println(g.toString());
+        assertEquals(List.of(v1, v2, v5, v4), g.minimumCostPath(v1, v4, PathCostType.SUM_EDGES));
+        assertEquals(7, g.pathCost(g.minimumCostPath(v1, v4, PathCostType.SUM_EDGES), PathCostType.SUM_EDGES));
+
+        assertEquals(List.of(v1,v2,v5,v4), g.minimumCostPath(v1, v4, PathCostType.MAX_EDGE));
+        assertEquals(5, g.pathCost(g.minimumCostPath(v1, v4, PathCostType.MAX_EDGE), PathCostType.MAX_EDGE));
     }
+
+    @Test
+    public void minimum_path_cost_2(){
+
+        Vertex v1 = new Vertex(1);
+        Vertex v2 = new Vertex(2);
+        Vertex v3 = new Vertex(3);
+        Vertex v4 = new Vertex(4);
+        Vertex v5 = new Vertex(5);
+        Vertex v6 = new Vertex(6);
+        Vertex v7 = new Vertex(7);
+
+        Edge<Vertex> e1 = new Edge<>(v1, v2, 7);
+        Edge<Vertex> e2 = new Edge<>(v1, v5, 3);
+        Edge<Vertex> e3 = new Edge<>(v2, v4, 1);
+        Edge<Vertex> e4 = new Edge<>(v2, v3, 2);
+        Edge<Vertex> e5 = new Edge<>(v4, v5, 6);
+        Edge<Vertex> e6 = new Edge<>(v5, v6, 9);
+        Edge<Vertex> e7 = new Edge<>(v6, v7, 1);
+        Edge<Vertex> e8 = new Edge<>(v3, v7, 1);
+
+        Set<Edge<Vertex>> edgeSet = Set.of(e1,e2,e3,e4,e5,e6,e7,e8);
+        Set<Vertex> vertexSet = Set.of(v1,v2,v3,v4,v5,v6,v7);
+
+
+        AdjacencyMatrixGraph<Vertex, Edge<Vertex>> g = new AdjacencyMatrixGraph<>(vertexSet, edgeSet);
+
+        assertEquals(List.of(v1, v2, v3, v7), g.minimumCostPath(v1, v7, PathCostType.SUM_EDGES));
+        assertEquals(10, g.pathCost(g.minimumCostPath(v1, v7, PathCostType.SUM_EDGES), PathCostType.SUM_EDGES));
+
+        assertEquals(List.of(v1,v5,v4,v2,v3,v7), g.minimumCostPath(v1, v7, PathCostType.MAX_EDGE));
+        assertEquals(6, g.pathCost(g.minimumCostPath(v1, v7, PathCostType.MAX_EDGE), PathCostType.MAX_EDGE));
+
+        assertEquals(List.of(v1,v2,v3,v7,v6), g.minimumCostPath(v1, v6, PathCostType.SUM_EDGES));
+        assertEquals(11, g.pathCost(g.minimumCostPath(v1, v6, PathCostType.SUM_EDGES), PathCostType.SUM_EDGES));
+
+        assertEquals(List.of(v1,v5,v4,v2,v3,v7,v6), g.minimumCostPath(v1, v6, PathCostType.MAX_EDGE));
+        assertEquals(6, g.pathCost(g.minimumCostPath(v1, v6, PathCostType.MAX_EDGE), PathCostType.MAX_EDGE));
+    }
+
 
 }

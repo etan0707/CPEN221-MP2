@@ -3,12 +3,10 @@ package cpen221.graphs.graph;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
-import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.PriorityQueue;
 import java.util.Set;
 
 
@@ -105,12 +103,14 @@ public class AdjacencyMatrixGraph<V extends Vertex, E extends Edge<V>>
         if (!hasEdge(v1, v2)) {
             return null;
         }
+        E foundEdge = null;
+
         for (E edge : edges) {
-            if (edge.distinctVertex(v1) == v2) {
-                return edge;
+            if (edge.distinctVertex(v1) == v2 && edge.distinctVertex(v2) == v1 || edge.distinctVertex(v1) == v1 && edge.distinctVertex(v2) == v2) {
+                foundEdge = edge;
             }
         }
-        return null;
+        return foundEdge;
     }
 
     @Override
@@ -185,18 +185,55 @@ public class AdjacencyMatrixGraph<V extends Vertex, E extends Edge<V>>
         return list;
     }
 
-    Comparator<E> com = new Comparator<E>() {
-        public int compare(E e1, E e2){
-            if (e1.length() < e2.length()) {
-                return -1;
+    private static int lowestCostIndex(double[] costArray, List<Boolean> boolList) {
+        int minIndex = -1;
+        double minValue = Double.MAX_VALUE;
+
+        for (int i = 0; i < costArray.length; i++) {
+            if (costArray[i] < minValue && !boolList.get(i) && costArray[i] != 0) {
+                minIndex = i;
+                minValue = costArray[i];
             }
-            else return 1;
         }
-    };
+        return minIndex;
+    }
+
+//    Comparator<E> com = new Comparator<E>() {
+//        public int compare(E e1, E e2){
+//            if (e1.length() < e2.length()) {
+//                return -1;
+//            }
+//            else return 1;
+//        }
+//    };
+
+    private List<V> reconstructPath (List<V> ref, List<V> path, V source, V sink){
+        List<V> reconstructedPath = new ArrayList<>();
+
+        V currentVertex = sink;
+        V nextVertex;
+        int nextIndex = ref.indexOf(currentVertex);
+
+
+        while (!reconstructedPath.contains(source)) {
+            currentVertex = ref.get(nextIndex);
+            reconstructedPath.add(currentVertex);
+
+            nextVertex = path.get(ref.indexOf(currentVertex));
+            nextIndex = ref.indexOf(nextVertex);
+
+        }
+        Collections.reverse(reconstructedPath);
+
+        return reconstructedPath;
+    }
+
+
+
 
     @Override
     public List<V> minimumCostPath(V source, V sink, PathCostType costType) {
-        PriorityQueue<E> pq = new PriorityQueue<>(edges.size(), com);
+        //PriorityQueue<E> pq = new PriorityQueue<>(edges.size(), com);
 
         List<V> path = new ArrayList<>();
         double[] cost = new double[ref.size()];
@@ -207,7 +244,6 @@ public class AdjacencyMatrixGraph<V extends Vertex, E extends Edge<V>>
         }
         Arrays.fill(cost, 0);
 
-
         V currentVertex = source;
         int currentIndex = ref.indexOf(currentVertex);
 
@@ -215,34 +251,67 @@ public class AdjacencyMatrixGraph<V extends Vertex, E extends Edge<V>>
             checked.set(currentIndex, true);
             currentVertex = ref.get(currentIndex);
 
-            Map<V, E> neighbours = getNeighbours(currentVertex);
+            for (V vertex : getNeighbours(currentVertex).keySet()) {
+                if (!checked.get(ref.indexOf(vertex))) {
 
-            for (V vertex : neighbours.keySet()) {
-                pq.add(neighbours.get(vertex));
+                    int index = ref.indexOf(vertex);
+                    E currentEdge = getEdge(currentVertex, vertex);
+
+                    if(costType == PathCostType.SUM_EDGES){
+                        if(cost[currentIndex] + currentEdge.length() < cost[index] || cost[ref.indexOf(vertex)] == 0) {
+
+                            path.set(index, currentVertex);
+                            cost[index] = cost[currentIndex] + currentEdge.length();
+                        }
+
+                    }
+
+                    if (costType == PathCostType.MAX_EDGE){
+                        //if (cost[index] == 0 || currentEdge.length() > cost[index]) {
+                        path.set(index, currentVertex);
+                        cost[index] = currentEdge.length();
+                        //}
+                    }
+                }
             }
-
-            E currentEdge = pq.poll();
-            V childVertex = ref.get(ref.indexOf(currentEdge.distinctVertex(currentVertex)));
-            int childIndex = ref.indexOf(childVertex);
-
-            if (cost[currentIndex] + currentEdge.length() < cost[childIndex] || cost[childIndex] == 0){
-                path.set(childIndex, currentVertex);
-                cost[childIndex] += edgeLength(currentVertex, childVertex);
-            }
-
-
-
-
-
-
+            currentIndex = lowestCostIndex(cost, checked);
         }
 
+//        while (checked.contains(false)) {
+//            checked.set(currentIndex, true);
+//            currentVertex = ref.get(currentIndex);
+//
+//            Map<V, E> neighbours = getNeighbours(currentVertex);
+//
+//            for (V vertex : neighbours.keySet()) {
+//                if (!checked.get(ref.indexOf(vertex))) {
+//                    pq.add(neighbours.get(vertex));
+//                }
+//
+//
+//            }
+//
+//            E currentEdge = pq.poll();
+//            V childVertex = ref.get(ref.indexOf(currentEdge.distinctVertex(currentVertex)));
+//            int childIndex = ref.indexOf(childVertex);
+//            int nextIndex = childIndex;
+//
+//            if (costType == PathCostType.SUM_EDGES) {
+//                if (cost[currentIndex] + currentEdge.length() < cost[childIndex] || cost[childIndex] == 0){
+//                    path.set(childIndex, currentVertex);
+//                    cost[childIndex] = cost[currentIndex] + currentEdge.length();
+//                }
+//            }
+//
+//            if (costType == PathCostType.MAX_EDGE) {
+//                path.set(childIndex, currentVertex);
+//                cost[childIndex] = currentEdge.length();
+//            }
+//
+//            currentIndex = nextIndex;
+//        }
 
-
-
-
-
-        return List.of();
+        return reconstructPath(ref, path, source, sink);
     }
 
     @Override
