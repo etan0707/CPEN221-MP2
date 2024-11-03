@@ -2,7 +2,6 @@ package cpen221.graphs.graph;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -10,14 +9,21 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+/**
+ * TO DO:
+ *
+ */
+
+
+
 // TODO: Add documentation (Task 2)
 public class AdjacencyListGraph<V extends Vertex, E extends Edge<V>>
         implements Graph<V, E> {
      // TODO: Implement this type using an adjacency list representation
 
     
-    final private Set<E> edges = new HashSet<>();
-    final private Map<V, Set<V>> adjacencyList = new HashMap<>();
+    private Set<E> edges = new HashSet<>();
+    private Map<V, Set<V>> adjacencyList = new HashMap<>();
 
     /* === TASK 1 === */
 
@@ -39,15 +45,23 @@ public class AdjacencyListGraph<V extends Vertex, E extends Edge<V>>
         if (!hasVertex(e.v1()) || !hasVertex(e.v2())) {
             return false;
         }
-        return adjacencyList.get(e.v1()).contains(e.v2());
+        return adjacencyList.get(e.v1()).contains(e.v2()) && adjacencyList.get(e.v2()).contains(e.v1()) && edges.contains(e);
     }
 
     @Override
     public boolean hasEdge(V v1, V v2) {
-        if (!hasVertex(v1) && !hasVertex(v2)) {
+        if (!hasVertex(v1) || !hasVertex(v2)) {
             return false;
         }
-        return adjacencyList.get(v1).contains(v2);
+
+        boolean inEdges = false;
+        for (E e : edges) {
+            if (e.v1().equals(v1) && e.v2().equals(v2) || e.v2().equals(v1) && e.v1().equals(v2)) {
+                inEdges = true;
+            }
+        }
+
+        return adjacencyList.get(v1).contains(v2) && adjacencyList.get(v2).contains(v1) && inEdges;
     }
 
     /**
@@ -70,12 +84,14 @@ public class AdjacencyListGraph<V extends Vertex, E extends Edge<V>>
         if (!hasEdge(v1, v2)) {
             return 0;
         }
+        double edgeLength = 0;
+
         for (E edge : edges) {
             if (edge.distinctVertex(v1) == v2) {
-                return edge.length();
+                edgeLength = edge.length();
             }
         }
-        return 0;
+        return edgeLength;
     }
 
     @Override
@@ -92,12 +108,15 @@ public class AdjacencyListGraph<V extends Vertex, E extends Edge<V>>
         if (!hasEdge(v1, v2)) {
             return null;
         }
+
+        E foundEdge = null;
+
         for (E edge : edges) {
-            if (edge.distinctVertex(v1) == v2) {
-                return edge;
+            if (edge.distinctVertex(v1) == v2 && edge.distinctVertex(v2) == v1 || edge.distinctVertex(v1) == v1 && edge.distinctVertex(v2) == v2) {
+                foundEdge = edge;
             }
         }
-        return null;
+        return foundEdge;
     }
 
     @Override
@@ -126,13 +145,17 @@ public class AdjacencyListGraph<V extends Vertex, E extends Edge<V>>
     public Map<V, E> getNeighbours(V v) {
         Map<V, E> neighbours = new HashMap<>();
 
-        for (E edge : edges) {
-            if (edge.v1().equals(v)) {
-                neighbours.put(edge.v2(), edge);
-            }
-            if (edge.v2().equals(v)) {
-                neighbours.put(edge.v1(), edge);
-            }
+//        for (E edge : edges) {
+//            if (edge.v1().equals(v)) {
+//                neighbours.put(edge.v2(), edge);
+//            }
+//            if (edge.v2().equals(v)) {
+//                neighbours.put(edge.v1(), edge);
+//            }
+//        }
+
+        for (V vertex : adjacencyList.get(v)) {
+            neighbours.put(vertex, getEdge(v, vertex));
         }
         return neighbours;
     }
@@ -170,14 +193,6 @@ public class AdjacencyListGraph<V extends Vertex, E extends Edge<V>>
 
         return list;
     }
-    private List<V> blankVertexList (int size){
-        List<V> list = new ArrayList<>();
-
-        for (int i = 0; i < size; i++) {
-            list.add(null);
-        }
-        return list;
-    }
 
 
     private static int lowestCostIndex(double[] costArray, List<Boolean> boolList) {
@@ -193,12 +208,14 @@ public class AdjacencyListGraph<V extends Vertex, E extends Edge<V>>
         return minIndex;
     }
 
-    private List<V> reconstructPath (List<V> ref, List<V> path, double[] cost, V source, V sink){
+    private List<V> reconstructPath (List<V> ref, List<V> path, V source, V sink){
         List<V> reconstructedPath = new ArrayList<>();
 
         V currentVertex = sink;
-        V nextVertex = null;
+        V nextVertex;
         int nextIndex = ref.indexOf(currentVertex);
+
+
         while (!reconstructedPath.contains(source)) {
             currentVertex = ref.get(nextIndex);
             reconstructedPath.add(currentVertex);
@@ -243,19 +260,26 @@ public class AdjacencyListGraph<V extends Vertex, E extends Edge<V>>
                     int index = ref.indexOf(vertex);
                     E currentEdge = getEdge(currentVertex, vertex);
 
-                    if(cost[ref.indexOf(currentVertex)] + currentEdge.length() < cost[index] || cost[ref.indexOf(vertex)] == 0) {
+                    if(costType == PathCostType.SUM_EDGES){
+                        if(cost[ref.indexOf(currentVertex)] + currentEdge.length() < cost[index] || cost[ref.indexOf(vertex)] == 0) {
 
-                        path.set(index, currentVertex);
-                        cost[index] = cost[ref.indexOf(currentVertex)] + currentEdge.length();
+                            path.set(index, currentVertex);
+                            cost[index] = cost[ref.indexOf(currentVertex)] + currentEdge.length();
+                        }
+
+                    }
+
+                    if (costType == PathCostType.MAX_EDGE){
+                       //if (cost[index] == 0 || currentEdge.length() > cost[index]) {
+                           path.set(index, currentVertex);
+                           cost[index] = currentEdge.length();
+                       //}
                     }
                 }
             }
             currentIndex = lowestCostIndex(cost, checked);
-
         }
-
-
-        return reconstructPath(ref, path, cost, source, sink);
+        return reconstructPath(ref, path, source, sink);
     }
 
     @Override
@@ -278,28 +302,40 @@ public class AdjacencyListGraph<V extends Vertex, E extends Edge<V>>
         if (!hasEdge(e)) {
             return false;
         }
-        else {
-            edges.remove(e);
-        }
-        return false;
+
+        edges.remove(e);
+        adjacencyList.get(e.v1()).remove(e.v2());
+        adjacencyList.get(e.v2()).remove(e.v1());
+        return true;
     }
 
     public boolean removeEdge(V v1, V v2) {
 
+        if (!hasEdge(v1, v2)) {
+            return false;
+        }
+
         for (E edge : edges) {
             if (edge.distinctVertex(v1) == (v2)){
                 edges.remove(edge);
-                return true;
             }
         }
-        return false;
+
+        adjacencyList.get(v1).remove(v2);
+        adjacencyList.get(v2).remove(v1);
+        return true;
     }
 
     public boolean removeVertex(V v) {
         if (!hasVertex(v)) {
             return false;
         }
-        //vertices.remove(v);
+
+        adjacencyList.remove(v);
+        for (V vertex : adjacencyList.keySet()){
+            adjacencyList.get(vertex).remove(v);
+        }
+
         return true;
     }
 

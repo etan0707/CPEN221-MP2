@@ -63,6 +63,13 @@ public class MinimalTests {
                         PathCostType.SUM_EDGES
                 )
         );
+
+        assertEquals(7,
+            g.pathCost(
+                g.minimumCostPath(v1, v3, PathCostType.MAX_EDGE),
+                PathCostType.MAX_EDGE
+            )
+        );
     }
 
 }
