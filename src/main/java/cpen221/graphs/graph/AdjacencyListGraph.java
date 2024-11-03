@@ -27,11 +27,22 @@ public class AdjacencyListGraph<V extends Vertex, E extends Edge<V>>
 
     /* === TASK 1 === */
 
+
+    /**
+     * returns true if vertex v exists in graph and false otherwise.
+     * @param v vertex to search for.
+     * @return true if vertex v is in graph and false otherwise.
+     */
     @Override
     public boolean hasVertex(V v) {
         return adjacencyList.containsKey(v);
     }
 
+    /**
+     * Adds vertex v to graph if it does not already exist in graph.
+     * @param v vertex to add to graph.
+     * @return true if vertex was added successfully, false if addition was unsuccessful (v already in graph).
+     */
     public boolean addVertex(V v) {
         if (!hasVertex(v)) {
             adjacencyList.put(v, new HashSet<>());
@@ -40,6 +51,11 @@ public class AdjacencyListGraph<V extends Vertex, E extends Edge<V>>
         return false;
     }
 
+    /**
+     * Returns true if edge e exists in graph and false otherwise.
+     * @param e edge to search for.
+     * @return true if graph contains e, false otherwise.
+     */
     @Override
     public boolean hasEdge(E e) {
         if (!hasVertex(e.v1()) || !hasVertex(e.v2())) {
@@ -48,6 +64,12 @@ public class AdjacencyListGraph<V extends Vertex, E extends Edge<V>>
         return adjacencyList.get(e.v1()).contains(e.v2()) && adjacencyList.get(e.v2()).contains(e.v1()) && edges.contains(e);
     }
 
+    /**
+     * Returns true if edge defined by vertices v1 and v2 exist in graph, false otherwise.
+     * @param v1 first vertex of edge to search for
+     * @param v2 second vertex of edge to search for
+     * @return true if edge defined by vertices v1 and v2 exist in graph, false otherwise.
+     */
     @Override
     public boolean hasEdge(V v1, V v2) {
         if (!hasVertex(v1) || !hasVertex(v2)) {
@@ -65,9 +87,9 @@ public class AdjacencyListGraph<V extends Vertex, E extends Edge<V>>
     }
 
     /**
-     *
-     * @param e both vertices in e must exist in adjacencyList
-     * @return
+     * Adds new edge e to graph.
+     * @param e edge to add.
+     * @return true if edge was successfully added. Returns false if edge already exists in graph or vertex/vertices of e do not exist in graph.
      */
     public boolean addEdge(E e) {
         if (!hasVertex(e.v1()) || !hasVertex(e.v2()) || hasEdge(e)) {
@@ -79,6 +101,12 @@ public class AdjacencyListGraph<V extends Vertex, E extends Edge<V>>
         return true;
     }
 
+    /**
+     * Returns the length of an edge in the graph given two end points of edge
+     * @param v1 first end point of edge
+     * @param v2 second end point of edge
+     * @return length of edge defined by end points v1 and v2. Returns 0 if edge does not exist in graph.
+     */
     @Override
     public double edgeLength(V v1, V v2) {
         if (!hasEdge(v1, v2)) {
@@ -94,6 +122,10 @@ public class AdjacencyListGraph<V extends Vertex, E extends Edge<V>>
         return edgeLength;
     }
 
+    /**
+     * Returns the sum of all edge lengths in graph.
+     * @return sum of all edge lengths in graph. Returns 0 if graph has no edges.
+     */
     @Override
     public double edgeLengthSum() {
         double sum = 0;
@@ -103,6 +135,12 @@ public class AdjacencyListGraph<V extends Vertex, E extends Edge<V>>
         return sum;
     }
 
+    /**
+     * Returns the edge instance defined by end points v1 and v2.
+     * @param v1 first end point of edge
+     * @param v2 second end point of edge
+     * @return edge instance defined by end points v1 and v2. Return null if edge does not exist.
+     */
     @Override
     public E getEdge(V v1, V v2) {
         if (!hasEdge(v1, v2)) {
@@ -119,16 +157,29 @@ public class AdjacencyListGraph<V extends Vertex, E extends Edge<V>>
         return foundEdge;
     }
 
+    /**
+     *
+     * @return Set containing all vertices in graph.
+     */
     @Override
     public Set<V> getVertices() {
         return adjacencyList.keySet();
     }
 
+    /**
+     *
+     * @return Set containing all edges in graph.
+     */
     @Override
     public Set<E> getEdges() {
         return edges;
     }
 
+    /**
+     * Return a Set containing all edges which have vertex v as an end point.
+     * @param v end point of edge(s)
+     * @return Set containing all edges which have vertex v as an end point. Returns empty set if v does not exist in graph.
+     */
     @Override
     public Set<E> getEdges(V v) {
         Set<E> edgeSet = new HashSet<>();
@@ -141,24 +192,26 @@ public class AdjacencyListGraph<V extends Vertex, E extends Edge<V>>
         return edgeSet;
     }
 
+    /**
+     * Returns a Map where the key is the neighbouring vertex of v and the value is the edge connecting v to its neighbouring vertex
+     * @param v is the end point of at least one edge in graph
+     * @return Map where the key is the neighbouring vertex of v and the value is the edge connecting v to its neighbouring vertex. Return empty map
+     * if v does not exist in map.
+     */
     @Override
     public Map<V, E> getNeighbours(V v) {
-        Map<V, E> neighbours = new HashMap<>();
+        if (!hasVertex(v)) {
+            return Collections.emptyMap();
+        }
 
-//        for (E edge : edges) {
-//            if (edge.v1().equals(v)) {
-//                neighbours.put(edge.v2(), edge);
-//            }
-//            if (edge.v2().equals(v)) {
-//                neighbours.put(edge.v1(), edge);
-//            }
-//        }
+        Map<V, E> neighbours = new HashMap<>();
 
         for (V vertex : adjacencyList.get(v)) {
             neighbours.put(vertex, getEdge(v, vertex));
         }
         return neighbours;
     }
+
 
     @Override
     public double pathCost(List<V> path, PathCostType costType) {
@@ -261,7 +314,7 @@ public class AdjacencyListGraph<V extends Vertex, E extends Edge<V>>
                     E currentEdge = getEdge(currentVertex, vertex);
 
                     if(costType == PathCostType.SUM_EDGES){
-                        if(cost[ref.indexOf(currentVertex)] + currentEdge.length() < cost[index] || cost[ref.indexOf(vertex)] == 0) {
+                        if(cost[currentIndex] + currentEdge.length() < cost[index] || cost[ref.indexOf(vertex)] == 0) {
 
                             path.set(index, currentVertex);
                             cost[index] = cost[ref.indexOf(currentVertex)] + currentEdge.length();

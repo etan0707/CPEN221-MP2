@@ -283,29 +283,6 @@ public class AdjacencyListTests {
         assertFalse(testGraph.hasEdge(v1, v3));
     }
 
-    @Test
-    public void matrix(){
-
-
-        Vertex v1 = new Vertex(1);
-        Vertex v2 = new Vertex(2);
-        Vertex v3 = new Vertex(3);
-
-        Edge<Vertex> e1 = new Edge<>(v1, v2);
-        Edge<Vertex> e2 = new Edge<>(v1, v3);
-
-        Set<Edge<Vertex>> edgeSet = new HashSet<>();
-        edgeSet.add(e1);
-        edgeSet.add(e2);
-
-        Set<Vertex> vertexSet = new HashSet<>();
-        vertexSet.add(v1);
-        vertexSet.add(v2);
-        vertexSet.add(v3);
-
-
-        AdjacencyMatrixGraph<Vertex, Edge<Vertex>> g = new AdjacencyMatrixGraph<>(vertexSet, edgeSet);
-    }
 
     @Test
     public void testCreateGraph() {
