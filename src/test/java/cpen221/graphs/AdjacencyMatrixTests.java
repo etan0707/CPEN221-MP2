@@ -224,5 +224,73 @@ public class AdjacencyMatrixTests {
         assertEquals(6, g.pathCost(g.minimumCostPath(v1, v6, PathCostType.MAX_EDGE), PathCostType.MAX_EDGE));
     }
 
+    @Test
+    public void get_components(){
+        Vertex v1 = new Vertex(1);
+        Vertex v2 = new Vertex(2);
+        Vertex v3 = new Vertex(3);
+        Vertex v4 = new Vertex(4);
+        Vertex v5 = new Vertex(5);
+        Edge<Vertex> e1 = new Edge<>(v1, v2);
+        Edge<Vertex> e2 = new Edge<>(v2, v3, 2);
+        Edge<Vertex> e3 = new Edge<>(v5, v4, 1);
+
+        Set<Edge<Vertex>> edgeSet = Set.of(e1,e2,e3);
+        Set<Vertex> vertexSet = Set.of(v1,v2,v3,v4,v5);
+
+        AdjacencyMatrixGraph<Vertex, Edge<Vertex>> testGraph = new AdjacencyMatrixGraph<>(vertexSet, edgeSet);
+
+        Set<Set<Vertex>> test = new HashSet<>();
+        Set<Vertex> innerTest1 = Set.of(v1, v2, v3);
+        Set<Vertex> innerTest2 = Set.of(v4, v5);
+        test.add(innerTest1);
+        test.add(innerTest2);
+        assertEquals(test, testGraph.getComponents());
+    }
+
+    @Test
+    public void diameter_1(){
+        Vertex v1 = new Vertex(1);
+        Vertex v2 = new Vertex(2);
+        Vertex v3 = new Vertex(3);
+        Edge<Vertex> e1 = new Edge<>(v1, v2);
+        Edge<Vertex> e2 = new Edge<>(v2, v3, 2);
+
+
+
+        Set<Edge<Vertex>> edgeSet = Set.of(e1,e2);
+        Set<Vertex> vertexSet = Set.of(v1,v2,v3);
+
+        AdjacencyMatrixGraph<Vertex, Edge<Vertex>> testGraph = new AdjacencyMatrixGraph<>(vertexSet, edgeSet);
+
+
+        assertEquals(3, testGraph.getDiameter(PathCostType.SUM_EDGES));
+        assertEquals(2, testGraph.getDiameter(PathCostType.MAX_EDGE));
+        assertEquals(v2, testGraph.getCenter(PathCostType.SUM_EDGES));
+        assertEquals(v1, testGraph.getCenter(PathCostType.MAX_EDGE));
+
+    }
+
+    @Test
+    public void diameter_2(){
+        Vertex v1 = new Vertex(1);
+        Vertex v2 = new Vertex(2);
+        Vertex v3 = new Vertex(3);
+        Vertex v4 = new Vertex(4);
+        Vertex v5 = new Vertex(5);
+        Edge<Vertex> e1 = new Edge<>(v1, v2);
+        Edge<Vertex> e2 = new Edge<>(v2, v3, 2);
+        Edge<Vertex> e3 = new Edge<>(v5, v4, 1);
+
+        Set<Edge<Vertex>> edgeSet = Set.of(e1,e2,e3);
+        Set<Vertex> vertexSet = Set.of(v1,v2,v3,v4,v5);
+
+        AdjacencyMatrixGraph<Vertex, Edge<Vertex>> testGraph = new AdjacencyMatrixGraph<>(vertexSet, edgeSet);
+
+        assertEquals(3, testGraph.getDiameter(PathCostType.SUM_EDGES));
+        assertEquals(2, testGraph.getDiameter(PathCostType.MAX_EDGE));
+        assertEquals(v2, testGraph.getCenter(PathCostType.SUM_EDGES));
+        assertEquals(v1, testGraph.getCenter(PathCostType.MAX_EDGE));
+    }
 
 }

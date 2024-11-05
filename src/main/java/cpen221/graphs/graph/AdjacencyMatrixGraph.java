@@ -2,17 +2,19 @@ package cpen221.graphs.graph;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
+import java.util.Queue;
 import java.util.Set;
 
 
-// TODO: Add documentation (Task 2)
 public class AdjacencyMatrixGraph<V extends Vertex, E extends Edge<V>>
-        implements Graph<V, E> {
+    implements Graph<V, E> {
 
     /**
      * Create a graph given a set of vertices and a set of edges.
@@ -20,7 +22,7 @@ public class AdjacencyMatrixGraph<V extends Vertex, E extends Edge<V>>
 
     private final Set<V> vertices;
     private final Set<E> edges;
-    private final Integer[][] adjacencyMatrix;
+    private final Double[][] adjacencyMatrix;
     private List<V> ref;
 
     public AdjacencyMatrixGraph(Set<V> vertices, Set<E> edges) {
@@ -29,19 +31,16 @@ public class AdjacencyMatrixGraph<V extends Vertex, E extends Edge<V>>
         ref = new ArrayList<>(this.vertices);
         this.ref = Collections.unmodifiableList(ref);
 
-        Integer[][] tempMatrix = new Integer[vertices.size()][vertices.size()];
+        Double[][] tempMatrix = new Double[vertices.size()][vertices.size()];
 
         for (int row = 0; row < vertices.size(); row++) {
             for (int col = 0; col < vertices.size(); col++) {
                 if (row == col) {
-                    tempMatrix[row][col] = 0;
-                }
-
-                else if (hasEdge(ref.get(row), ref.get(col))){
-                    tempMatrix[row][col] = 1;
-                }
-                else {
-                    tempMatrix[row][col] = 0;
+                    tempMatrix[row][col] = 0.0;
+                } else if (hasEdge(ref.get(row), ref.get(col))) {
+                    tempMatrix[row][col] = getEdge(ref.get(row), ref.get(col)).length();
+                } else {
+                    tempMatrix[row][col] = Double.POSITIVE_INFINITY;
                 }
             }
         }
@@ -106,7 +105,8 @@ public class AdjacencyMatrixGraph<V extends Vertex, E extends Edge<V>>
         E foundEdge = null;
 
         for (E edge : edges) {
-            if (edge.distinctVertex(v1) == v2 && edge.distinctVertex(v2) == v1 || edge.distinctVertex(v1) == v1 && edge.distinctVertex(v2) == v2) {
+            if (edge.distinctVertex(v1) == v2 && edge.distinctVertex(v2) == v1 ||
+                edge.distinctVertex(v1) == v1 && edge.distinctVertex(v2) == v2) {
                 foundEdge = edge;
             }
         }
@@ -144,7 +144,7 @@ public class AdjacencyMatrixGraph<V extends Vertex, E extends Edge<V>>
         Map<V, E> neighbours = new HashMap<>();
 
         for (int col = 0; col < vertices.size(); col++) {
-            if (adjacencyMatrix[ref.indexOf(v)][col] == 1){
+            if (adjacencyMatrix[ref.indexOf(v)][col] > 0 && adjacencyMatrix[ref.indexOf(v)][col] < Double.POSITIVE_INFINITY) {
                 neighbours.put(ref.get(col), getEdge(ref.get(col), v));
             }
         }
@@ -198,16 +198,7 @@ public class AdjacencyMatrixGraph<V extends Vertex, E extends Edge<V>>
         return minIndex;
     }
 
-//    Comparator<E> com = new Comparator<E>() {
-//        public int compare(E e1, E e2){
-//            if (e1.length() < e2.length()) {
-//                return -1;
-//            }
-//            else return 1;
-//        }
-//    };
-
-    private List<V> reconstructPath (List<V> ref, List<V> path, V source, V sink){
+    private List<V> reconstructPath(List<V> ref, List<V> path, V source, V sink) {
         List<V> reconstructedPath = new ArrayList<>();
 
         V currentVertex = sink;
@@ -229,11 +220,11 @@ public class AdjacencyMatrixGraph<V extends Vertex, E extends Edge<V>>
     }
 
 
-
-
     @Override
     public List<V> minimumCostPath(V source, V sink, PathCostType costType) {
-        //PriorityQueue<E> pq = new PriorityQueue<>(edges.size(), com);
+        if (source.equals(sink)) {
+            return List.of();
+        }
 
         List<V> path = new ArrayList<>();
         double[] cost = new double[ref.size()];
@@ -257,75 +248,201 @@ public class AdjacencyMatrixGraph<V extends Vertex, E extends Edge<V>>
                     int index = ref.indexOf(vertex);
                     E currentEdge = getEdge(currentVertex, vertex);
 
-                    if(costType == PathCostType.SUM_EDGES){
-                        if(cost[currentIndex] + currentEdge.length() < cost[index] || cost[ref.indexOf(vertex)] == 0) {
+                    if (costType == PathCostType.SUM_EDGES) {
+                        if (cost[currentIndex] + currentEdge.length() < cost[index] ||
+                            cost[ref.indexOf(vertex)] == 0) {
 
                             path.set(index, currentVertex);
                             cost[index] = cost[currentIndex] + currentEdge.length();
                         }
-
                     }
 
-                    if (costType == PathCostType.MAX_EDGE){
-                        //if (cost[index] == 0 || currentEdge.length() > cost[index]) {
+                    if (costType == PathCostType.MAX_EDGE) {
                         path.set(index, currentVertex);
                         cost[index] = currentEdge.length();
-                        //}
                     }
                 }
             }
             currentIndex = lowestCostIndex(cost, checked);
         }
-
-//        while (checked.contains(false)) {
-//            checked.set(currentIndex, true);
-//            currentVertex = ref.get(currentIndex);
-//
-//            Map<V, E> neighbours = getNeighbours(currentVertex);
-//
-//            for (V vertex : neighbours.keySet()) {
-//                if (!checked.get(ref.indexOf(vertex))) {
-//                    pq.add(neighbours.get(vertex));
-//                }
-//
-//
-//            }
-//
-//            E currentEdge = pq.poll();
-//            V childVertex = ref.get(ref.indexOf(currentEdge.distinctVertex(currentVertex)));
-//            int childIndex = ref.indexOf(childVertex);
-//            int nextIndex = childIndex;
-//
-//            if (costType == PathCostType.SUM_EDGES) {
-//                if (cost[currentIndex] + currentEdge.length() < cost[childIndex] || cost[childIndex] == 0){
-//                    path.set(childIndex, currentVertex);
-//                    cost[childIndex] = cost[currentIndex] + currentEdge.length();
-//                }
-//            }
-//
-//            if (costType == PathCostType.MAX_EDGE) {
-//                path.set(childIndex, currentVertex);
-//                cost[childIndex] = currentEdge.length();
-//            }
-//
-//            currentIndex = nextIndex;
-//        }
-
         return reconstructPath(ref, path, source, sink);
+    }
+
+//    @Override
+//    public double getDiameter(PathCostType costType) {
+//        return 0;
+//    }
+//
+//    @Override
+//    public V getCenter(PathCostType costType) {
+//        return null;
+//    }
+
+    /*************Tragedy in progress*************/
+
+    public List<V> minimumCostPath(V source, V sink, PathCostType costType, Set<V> component) {
+        if (source.equals(sink)) {
+            return List.of();
+        }
+
+        List<V> path = new ArrayList<>();
+        double[] cost = new double[component.size()];
+        List<Boolean> checked = boolFalseList(component.size());
+
+        for (int i = 0; i < vertices.size(); i++) {
+            path.add(null);
+        }
+        Arrays.fill(cost, 0);
+
+        V currentVertex = source;
+        int currentIndex = ref.indexOf(currentVertex);
+
+        while (checked.contains(false)) {
+            checked.set(currentIndex, true);
+            currentVertex = ref.get(currentIndex);
+
+            for (V vertex : getNeighbours(currentVertex).keySet()) {
+                if (!checked.get(ref.indexOf(vertex))) {
+
+                    int index = ref.indexOf(vertex);
+                    E currentEdge = getEdge(currentVertex, vertex);
+
+                    if (costType == PathCostType.SUM_EDGES) {
+                        if (cost[currentIndex] + currentEdge.length() < cost[index] ||
+                            cost[ref.indexOf(vertex)] == 0) {
+
+                            path.set(index, currentVertex);
+                            cost[index] = cost[currentIndex] + currentEdge.length();
+                        }
+                    }
+
+                    if (costType == PathCostType.MAX_EDGE) {
+                        path.set(index, currentVertex);
+                        cost[index] = currentEdge.length();
+                    }
+                }
+            }
+            currentIndex = lowestCostIndex(cost, checked);
+        }
+        return reconstructPath(ref, path, source, sink);
+    }
+
+    private Map<V, Double> getEccentricity(PathCostType costType, Set<V> component) {
+        Map<V, Double> eccentricities = new HashMap<>();
+
+
+        //List<V> searched = new ArrayList<>();
+        for (V v1 : component) {
+            double longest = 0;
+            for (V v2 :component) {
+                if (!v1.equals(v2)) {
+                    if (costType == PathCostType.SUM_EDGES) {
+                        double cost = pathCost(minimumCostPath(v1, v2, costType, component), costType);
+
+                        if (cost > longest) {
+                            longest = cost;
+                        }
+                    }
+
+                    if (costType == PathCostType.MAX_EDGE) {
+                        double cost = pathCost(minimumCostPath(v1, v2, costType, component), costType);
+
+                        if (cost > longest) {
+                            longest = cost;
+                        }
+                    }
+                }
+            }
+            eccentricities.put(v1, longest);
+        }
+        return eccentricities;
+    }
+
+    private Set<V> getLargestComponent() {
+
+        Set<V> component = new HashSet<>();
+        Set<Set<V>> allComponents = getComponents();
+
+        if (allComponents.size() > 1){
+            int largestComponentSize = 0;
+            for (Set<V> set : allComponents) {
+                if (set.size() > largestComponentSize ) {
+                    largestComponentSize = set.size();
+                    component.clear();
+                    component.addAll(set);
+                }
+            }
+            return component;
+        }
+        return allComponents.iterator().next();
     }
 
     @Override
     public double getDiameter(PathCostType costType) {
-        return 0;
+
+
+        Map<V, Double> eccentricity = getEccentricity(costType, getLargestComponent());
+
+        Collection<Double> temp = eccentricity.values();
+        List<Double> costs = new ArrayList<>(temp);
+        costs.sort(Collections.reverseOrder());
+
+        return costs.getFirst();
     }
+
+    /**
+     *
+     * @param costType
+     * @return in the case of multiple equal centers, will return vertex with smallest id.
+     */
 
     @Override
     public V getCenter(PathCostType costType) {
+        Map<V, Double> eccentricityMap = getEccentricity(costType, getLargestComponent());
+
+        Collection<Double> temp = eccentricityMap.values();
+        List<Double> eccentricities = new ArrayList<>(temp);
+        Collections.sort(eccentricities);
+
+        for (V vertex : eccentricityMap.keySet()) {
+            if (eccentricityMap.get(vertex) - eccentricities.getFirst() <= 0.00001){
+                return vertex;
+            }
+        }
+
         return null;
     }
 
-    @Override
+
+
     public Set<Set<V>> getComponents() {
-        return Set.of();
+        Set<Set<V>> allComponents = new HashSet<>();
+
+        List<V> ref = new ArrayList<>(this.getVertices());
+        List<Boolean> checked = boolFalseList(ref.size());
+        Queue<V> queue = new LinkedList<>();
+
+        Set<V> currentComponent = new HashSet<>();
+
+        while (checked.contains(false)) {
+
+            queue.offer(ref.get(checked.indexOf(false)));
+            currentComponent.clear();
+
+            while (!queue.isEmpty()) {
+                V currentVertex = queue.poll();
+                checked.set(ref.indexOf(currentVertex), true);
+                currentComponent.add(currentVertex);
+
+                for (V vertex : getNeighbours(currentVertex).keySet()) {
+                    if (!checked.get(ref.indexOf(vertex))) {
+                        queue.offer(vertex);
+                    }
+                }
+            }
+            allComponents.add(new HashSet<>(currentComponent));
+        }
+
+        return allComponents;
     }
 }
