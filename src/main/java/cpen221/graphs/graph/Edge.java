@@ -81,6 +81,11 @@ public class Edge<V extends Vertex> {
         return v1.hashCode() + v2.hashCode();
     }
 
+    /**
+     * Checks whether v is an endpoint of this
+     * @param v endpoint
+     * @return true if v is an endpoint of this, false otherwise.
+     */
     public boolean incident(V v) {
         if (v == null) {
             return false;
@@ -88,6 +93,11 @@ public class Edge<V extends Vertex> {
         return(v.equals(v1) || v.equals(v2));
     }
 
+    /**
+     * Determines whether e shares an endpoint with this
+     * @param e an edge
+     * @return true if e and this share an endpoint, false otherwise.
+     */
     public boolean intersects(Edge<V> e) {
         if (e == null) {
             return false;
@@ -95,6 +105,13 @@ public class Edge<V extends Vertex> {
         return this.incident(e.v1) || this.incident(e.v2);
     }
 
+    /**
+     * Returns vertex such that vertex is an endpoint of edge e and this
+     * @param e
+     * @return vertex such that vertex is an endpoint of edge and this, otherwise throws
+     * noSuchElementException
+     * @throws NoSuchElementException
+     */
     public V intersection(Edge<V> e) throws NoSuchElementException {
         if (e == null) {
             throw new NoSuchElementException("No common vertex");
@@ -108,6 +125,11 @@ public class Edge<V extends Vertex> {
         throw new NoSuchElementException("No common vertex");
     }
 
+    /**
+     * Given an endpoint of this, return the other endpoint
+     * @param v one endpoint of edge
+     * @return opposite endpoint of this given one endpoint
+     */
     public V distinctVertex(V v) {
         if (this.v1.equals(v)) {
             return this.v2;
@@ -115,6 +137,7 @@ public class Edge<V extends Vertex> {
             return this.v1;
         }
     }
+
 
     public V distinctVertex(Edge<V> e) {
         if (this.equals(e)) {

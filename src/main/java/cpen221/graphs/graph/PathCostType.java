@@ -1,6 +1,8 @@
 package cpen221.graphs.graph;
 
-// TODO: Add documentation
+/**
+ * Specifies the method in which minimum cost path is calculated.
+ */
 public enum PathCostType {
     SUM_EDGES,
     MAX_EDGE;

@@ -12,7 +12,13 @@ import java.util.Map;
 import java.util.Queue;
 import java.util.Set;
 
-
+/**
+ * Mutable implementation of an adjacency list graph. Performs basic
+ * graph operations.
+ *
+ * @param <V> the vertex type
+ * @param <E> the edge type
+ */
 public class AdjacencyListGraph<V extends Vertex, E extends Edge<V>>
     implements Graph<V, E> {
     /*
@@ -35,14 +41,16 @@ public class AdjacencyListGraph<V extends Vertex, E extends Edge<V>>
                 throw new IllegalArgumentException("vertex in this.getVertices is null");
             }
 
-            for (V vertexNeighbours : this.getNeighbours(vertex).keySet()){
+            for (V vertexNeighbours : this.getNeighbours(vertex).keySet()) {
                 if (vertexNeighbours == null) {
-                    throw new IllegalArgumentException("vertex in adjacencyListGraph values is null");
+                    throw new IllegalArgumentException(
+                        "vertex in adjacencyListGraph values is null");
                 }
             }
 
-            if (ids.contains(vertex.id())){
-                throw new IllegalArgumentException("vertex in adjacencyListGraph contains duplicate vertex");
+            if (ids.contains(vertex.id())) {
+                throw new IllegalArgumentException(
+                    "vertex in adjacencyListGraph contains duplicate vertex");
             }
             ids.add(vertex.id());
         }
@@ -52,7 +60,7 @@ public class AdjacencyListGraph<V extends Vertex, E extends Edge<V>>
                 throw new IllegalArgumentException("edge is null");
             }
 
-            if (uniqueEdges.contains(edge)){
+            if (uniqueEdges.contains(edge)) {
                 throw new IllegalArgumentException("multiple edges between same vertices");
             }
             uniqueEdges.add(edge);
@@ -251,7 +259,6 @@ public class AdjacencyListGraph<V extends Vertex, E extends Edge<V>>
      * @param v is the end point of at least one edge in graph
      * @return Map where the key is the neighbouring vertex of v and the value is the edge
      * connecting v to its neighbouring vertex. Return empty map if hasVertex(v) == false.
-     *
      */
     @Override
     public Map<V, E> getNeighbours(V v) {
@@ -272,8 +279,8 @@ public class AdjacencyListGraph<V extends Vertex, E extends Edge<V>>
      * Determines the path cost of a connected path of vertices. The path cost is calculated using the
      * method determined by costType.
      *
-     * @param path a list of connected vertices where path.getFirst() and path.getLast() represent 2
-     *             endpoints of the path.
+     * @param path     a list of connected vertices where path.getFirst() and path.getLast() represent 2
+     *                 endpoints of the path.
      * @param costType one of PathCostType.SUM_EDGES or PathCostType.MAX_EDGE
      * @return the cost of connected path of vertices calculated using the method determined by costType.
      * If costType == PathCostType.SUM_EDGES, return the sum of all edges on path.
@@ -303,6 +310,7 @@ public class AdjacencyListGraph<V extends Vertex, E extends Edge<V>>
 
     /**
      * Helper function to create a list of only false boolean values of size parameter size.
+     *
      * @param size size of list
      * @return List only containing false boolean values where List.size() = size
      */
@@ -319,8 +327,9 @@ public class AdjacencyListGraph<V extends Vertex, E extends Edge<V>>
      * Helper function: given an array representing the costs of paths between vertices and a list
      * representing whether a path has been checked or not, return the index of the lowest cost where
      * its respective path has not been checked.
+     *
      * @param costArray costArray.length == boolList.size()
-     * @param boolList boolList.size() == costArray.length
+     * @param boolList  boolList.size() == costArray.length
      * @return index of lowest cost in costArray where boolList.get(index) == false.
      */
     private static int lowestCostIndex(double[] costArray, List<Boolean> boolList) {
@@ -341,11 +350,11 @@ public class AdjacencyListGraph<V extends Vertex, E extends Edge<V>>
      * the path between connected vertices, the source vertex, and the end vertex, returns the path
      * from the source vertex to the end vertex.
      *
-     * @param ref list of vertices included in a component of a graph. Must
-     *           satisfy ref.size() == path.size()
-     * @param path List of vertices representing path between vertices. Must satisfy ref.size() == path.size()
+     * @param ref    list of vertices included in a component of a graph. Must
+     *               satisfy ref.size() == path.size()
+     * @param path   List of vertices representing path between vertices. Must satisfy ref.size() == path.size()
      * @param source Beginning vertex of path
-     * @param sink End vertex of path
+     * @param sink   End vertex of path
      * @return A list representing the path between source and sink, where list.getFirst() == source
      * and list.getLast() == sink. Adjacent vertices within list are connected by an edge in getEdges().
      */
@@ -375,8 +384,8 @@ public class AdjacencyListGraph<V extends Vertex, E extends Edge<V>>
      * the minimum cost path between source and sink. The minimum cost path is calculated as
      * specified by costType.
      *
-     * @param source Beginning vertex of path. A path that connects source and sink must exist
-     * @param sink End vertex of path. A path that connects source and sink must exist
+     * @param source   Beginning vertex of path. A path that connects source and sink must exist
+     * @param sink     End vertex of path. A path that connects source and sink must exist
      * @param costType one of PathCostType.SUM_EDGES or PathCostType.MAX_EDGE
      * @return A list representing the path between source and sink, where list.getFirst() == source
      * and list.getLast() == sink. Adjacent vertices within list are connected by an edge in getEdges().
@@ -439,9 +448,9 @@ public class AdjacencyListGraph<V extends Vertex, E extends Edge<V>>
      * the minimum cost path between source and sink. The minimum cost path is calculated as
      * specified by costType.
      *
-     * @param source Beginning vertex of path. A path that connects source and sink must exist
-     * @param sink End vertex of path. A path that connects source and sink must exist
-     * @param costType one of PathCostType.SUM_EDGES or PathCostType.MAX_EDGE
+     * @param source    Beginning vertex of path. A path that connects source and sink must exist
+     * @param sink      End vertex of path. A path that connects source and sink must exist
+     * @param costType  one of PathCostType.SUM_EDGES or PathCostType.MAX_EDGE
      * @param component Set of vertices in component
      * @return A list representing the path between source and sink, where list.getFirst() == source
      * and list.getLast() == sink. Adjacent vertices within list are connected by an edge in getEdges().
@@ -503,6 +512,7 @@ public class AdjacencyListGraph<V extends Vertex, E extends Edge<V>>
 
     /**
      * Removes edge from graph.
+     *
      * @param e edge to be removed
      * @return true if hasEdge(e) == true, otherwise false.
      */
@@ -519,6 +529,7 @@ public class AdjacencyListGraph<V extends Vertex, E extends Edge<V>>
 
     /**
      * Removes edge with endpoints v1 and v2 from graph
+     *
      * @param v1 first endpoint of graph
      * @param v2 second endpoint of graph
      * @return true if (hasEdge(v1, v2) == true), else false
@@ -542,6 +553,7 @@ public class AdjacencyListGraph<V extends Vertex, E extends Edge<V>>
 
     /**
      * Removes vertex from graph. Removes edges where vertex was an endpoint.
+     *
      * @param v vertex to remove
      * @return true if hasVertex(V) == true, else false
      */
@@ -562,7 +574,7 @@ public class AdjacencyListGraph<V extends Vertex, E extends Edge<V>>
      * Given a component of a graph, return map where every vertex in component is mapped to its
      * eccentricity. Eccentricity is calculated in the method specified by costType.
      *
-     * @param costType one of PathCostType.SUM_EDGES or PathCostType.MAX_EDGE
+     * @param costType  one of PathCostType.SUM_EDGES or PathCostType.MAX_EDGE
      * @param component set of vertices representing component. Set.length() >= 1.
      * @return map where map.keySet() contains all vertices in component. For all vertices in map.keySet()
      * map.get(vertex) gives the eccentricity of vertex.
@@ -572,10 +584,11 @@ public class AdjacencyListGraph<V extends Vertex, E extends Edge<V>>
 
         for (V v1 : component) {
             double longest = 0;
-            for (V v2 :component) {
+            for (V v2 : component) {
                 if (!v1.equals(v2)) {
                     if (costType == PathCostType.SUM_EDGES) {
-                        double cost = pathCost(minimumCostPath(v1, v2, costType, component), costType);
+                        double cost =
+                            pathCost(minimumCostPath(v1, v2, costType, component), costType);
 
                         if (cost > longest) {
                             longest = cost;
@@ -583,7 +596,8 @@ public class AdjacencyListGraph<V extends Vertex, E extends Edge<V>>
                     }
 
                     if (costType == PathCostType.MAX_EDGE) {
-                        double cost = pathCost(minimumCostPath(v1, v2, costType, component), costType);
+                        double cost =
+                            pathCost(minimumCostPath(v1, v2, costType, component), costType);
 
                         if (cost > longest) {
                             longest = cost;
@@ -599,6 +613,7 @@ public class AdjacencyListGraph<V extends Vertex, E extends Edge<V>>
 
     /**
      * Returns set containing all vertices of largest component in graph.
+     *
      * @return set containing all vertices of largest component in graph. If getComponents.isEmpty() == true,
      * return empty set.
      */
@@ -607,10 +622,10 @@ public class AdjacencyListGraph<V extends Vertex, E extends Edge<V>>
         Set<V> component = new HashSet<>();
         Set<Set<V>> allComponents = getComponents();
 
-        if (allComponents.size() > 1){
+        if (allComponents.size() > 1) {
             int largestComponentSize = 0;
             for (Set<V> set : allComponents) {
-                if (set.size() > largestComponentSize ) {
+                if (set.size() > largestComponentSize) {
                     largestComponentSize = set.size();
                     component.clear();
                     component.addAll(set);
@@ -624,10 +639,9 @@ public class AdjacencyListGraph<V extends Vertex, E extends Edge<V>>
     /**
      * Returns the diameter of the graph. Diameter is calculated in the method specified by costType.
      *
-     * @Pre-Condition getLargestComponent.size() > 1
-     *
      * @param costType one of PathCostType.SUM_EDGES or PathCostType.MAX_EDGE
      * @return diameter of getLargestComponent() calculated in the method specified by costType.
+     * @Pre-Condition getLargestComponent.size() > 1
      */
     @Override
     public double getDiameter(PathCostType costType) {
@@ -645,10 +659,10 @@ public class AdjacencyListGraph<V extends Vertex, E extends Edge<V>>
     /**
      * Determines the center vertex of graph calculated in method specified by costType
      *
-     * @Pre-Condition getLargestComponent.size() > 1
      * @param costType one of PathCostType.SUM_EDGES or PathCostType.MAX_EDGE
      * @return center vertex of graph calculated in method specified by costType. In the case of
      * multiple valid center vertices, will return vertex with smallest id.
+     * @Pre-Condition getLargestComponent.size() > 1
      */
     @Override
     public V getCenter(PathCostType costType) {
@@ -659,7 +673,7 @@ public class AdjacencyListGraph<V extends Vertex, E extends Edge<V>>
         Collections.sort(eccentricities);
 
         for (V vertex : eccentricityMap.keySet()) {
-            if (eccentricityMap.get(vertex) - eccentricities.getFirst() <= 0.00001){
+            if (eccentricityMap.get(vertex) - eccentricities.getFirst() <= 0.00001) {
                 return vertex;
             }
         }
@@ -669,6 +683,7 @@ public class AdjacencyListGraph<V extends Vertex, E extends Edge<V>>
 
     /**
      * Determines all components within graph.
+     *
      * @return Set containing sets of vertices. Each set of vertices represents a component of the
      * graph.
      */
