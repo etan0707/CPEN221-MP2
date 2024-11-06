@@ -22,7 +22,7 @@ public class AdjacencyListGraph<V extends Vertex, E extends Edge<V>>
      * 3) for all Vertex v in this.getVertices, this.getNeighbours().keySet does not contain null values
      * 4) there is only one unique edge between any connected vertices
      * 5) for all vertices in this.getVertices() each vertex has a unique id
-     *
+     * 6) for all edges, endpoints of edge must be vertices in this.getVertices
      */
 
     private void checkRep() throws IllegalArgumentException {
@@ -56,6 +56,10 @@ public class AdjacencyListGraph<V extends Vertex, E extends Edge<V>>
                 throw new IllegalArgumentException("multiple edges between same vertices");
             }
             uniqueEdges.add(edge);
+
+            if (!getVertices().contains(edge.v1()) || !getVertices().contains(edge.v2())) {
+                throw new IllegalArgumentException("Edge includes vertex that is not in graph");
+            }
         }
     }
 
@@ -245,8 +249,9 @@ public class AdjacencyListGraph<V extends Vertex, E extends Edge<V>>
      * connecting v to its neighbouring vertex
      *
      * @param v is the end point of at least one edge in graph
-     * @return Map where the key is the neighbouring vertex of v and the value is the edge connecting v to its neighbouring vertex. Return empty map
-     * if v does not exist in map.
+     * @return Map where the key is the neighbouring vertex of v and the value is the edge
+     * connecting v to its neighbouring vertex. Return empty map if hasVertex(v) == false.
+     *
      */
     @Override
     public Map<V, E> getNeighbours(V v) {

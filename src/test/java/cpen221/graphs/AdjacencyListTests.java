@@ -14,12 +14,17 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class AdjacencyListTests {
 
-    private AdjacencyListGraph<Vertex, Edge<Vertex>> testGraph;
+    private final Vertex v1 = new Vertex(1);
+    private final Vertex v2 = new Vertex(2);
+    private final Vertex v3 = new Vertex(3);
+    private final Vertex v4 = new Vertex(4);
+    private final Vertex v5 = new Vertex(5);
+    private final Vertex v6 = new Vertex(6);
+    private final Vertex v7 = new Vertex(7);
+
 
     @Test
     public void does_not_contain_vertices(){
-        Vertex v1 = new Vertex(1);
-        Vertex v2 = new Vertex(2);
         Edge<Vertex> edge = new Edge<>(v1, v2);
 
         AdjacencyListGraph<Vertex, Edge<Vertex>> g = new AdjacencyListGraph<>();
@@ -35,7 +40,6 @@ public class AdjacencyListTests {
 
     @Test
     public void add_vertex(){
-        Vertex v1 = new Vertex(1);
         AdjacencyListGraph<Vertex, Edge<Vertex>> testGraph = new AdjacencyListGraph<>();
 
         assertTrue(testGraph.addVertex(v1));
@@ -53,9 +57,6 @@ public class AdjacencyListTests {
     }
     @Test
     public void has_edge_1(){
-        Vertex v1 = new Vertex(1);
-        Vertex v2 = new Vertex(2);
-
 
         Edge<Vertex> e1 = new Edge<>(v1, v2);
 
@@ -71,10 +72,6 @@ public class AdjacencyListTests {
     }
     @Test
     public void has_edge_2(){
-        Vertex v1 = new Vertex(1);
-        Vertex v2 = new Vertex(2);
-        Vertex v3 = new Vertex(3);
-
 
         Edge<Vertex> e1 = new Edge<>(v1, v2);
 
@@ -90,10 +87,6 @@ public class AdjacencyListTests {
 
     @Test
     public void get_edges_1(){
-        Vertex v1 = new Vertex(1);
-        Vertex v2 = new Vertex(2);
-        Vertex v3 = new Vertex(3);
-        Vertex v4 = new Vertex(4);
 
         Edge<Vertex> e1 = new Edge<>(v1, v2);
         Edge<Vertex> e2 = new Edge<>(v1, v3);
@@ -122,9 +115,6 @@ public class AdjacencyListTests {
 
     @Test
     public void get_edge(){
-        Vertex v1 = new Vertex(1);
-        Vertex v2 = new Vertex(2);
-
         Edge<Vertex> e1 = new Edge<>(v1, v2);
 
         AdjacencyListGraph<Vertex, Edge<Vertex>> testGraph = new AdjacencyListGraph<>();
@@ -140,9 +130,7 @@ public class AdjacencyListTests {
 
     @Test
     public void edge_length(){
-        Vertex v1 = new Vertex(1);
-        Vertex v2 = new Vertex(2);
-        Vertex v3 = new Vertex(3);
+
         Edge<Vertex> e1 = new Edge<>(v1, v2, 10);
         Edge<Vertex> e2 = new Edge<>(v2, v3, 1);
         AdjacencyListGraph<Vertex, Edge<Vertex>> testGraph = new AdjacencyListGraph<>();
@@ -160,9 +148,7 @@ public class AdjacencyListTests {
 
     @Test
     public void edge_length_sum(){
-        Vertex v1 = new Vertex(1);
-        Vertex v2 = new Vertex(2);
-        Vertex v3 = new Vertex(3);
+
         Edge<Vertex> e1 = new Edge<>(v1, v2, 10);
         Edge<Vertex> e2 = new Edge<>(v1, v3, 5);
         AdjacencyListGraph<Vertex, Edge<Vertex>> testGraph = new AdjacencyListGraph<>();
@@ -178,9 +164,7 @@ public class AdjacencyListTests {
 
     @Test
     public void get_edges(){
-        Vertex v1 = new Vertex(1);
-        Vertex v2 = new Vertex(2);
-        Vertex v3 = new Vertex(3);
+
         Edge<Vertex> e1 = new Edge<>(v1, v2, 10);
         Edge<Vertex> e2 = new Edge<>(v1, v3, 5);
         AdjacencyListGraph<Vertex, Edge<Vertex>> testGraph = new AdjacencyListGraph<>();
@@ -198,10 +182,6 @@ public class AdjacencyListTests {
 
     @Test
     public void get_neighbors(){
-        Vertex v1 = new Vertex(1);
-        Vertex v2 = new Vertex(2);
-        Vertex v3 = new Vertex(3);
-        Vertex v4 = new Vertex(4);
 
         Edge<Vertex> e1 = new Edge<>(v1, v2);
         Edge<Vertex> e2 = new Edge<>(v1, v3);
@@ -235,9 +215,6 @@ public class AdjacencyListTests {
 
     @Test
     public void remove_edges(){
-        Vertex v1 = new Vertex(1);
-        Vertex v2 = new Vertex(2);
-        Vertex v3 = new Vertex(3);
 
         Edge<Vertex> e1 = new Edge<>(v1, v2);
         Edge<Vertex> e2 = new Edge<>(v1, v3);
@@ -269,9 +246,6 @@ public class AdjacencyListTests {
 
     @Test
     public void remove_vertex(){
-        Vertex v1 = new Vertex(1);
-        Vertex v2 = new Vertex(2);
-        Vertex v3 = new Vertex(3);
         Edge<Vertex> e1 = new Edge<>(v1, v2);
         Edge<Vertex> e2 = new Edge<>(v1, v3);
         Edge<Vertex> e3 = new Edge<>(v2, v3);
@@ -294,13 +268,6 @@ public class AdjacencyListTests {
 
     @Test
     public void testCreateGraph() {
-        Vertex v1 = new Vertex(1);
-        Vertex v2 = new Vertex(2);
-        Vertex v3 = new Vertex(3);
-        Vertex v4 = new Vertex(4);
-        Vertex v5 = new Vertex(5);
-        Vertex v6 = new Vertex(6);
-        Vertex v7 = new Vertex(7);
 
         Edge<Vertex> e1 = new Edge<>(v1, v2, 7);
         Edge<Vertex> e2 = new Edge<>(v1, v5, 3);
@@ -329,57 +296,24 @@ public class AdjacencyListTests {
         g.addEdge(e7);
         g.addEdge(e8);
 
-        List<Vertex> maxEdgeTest = new ArrayList<>();
-        maxEdgeTest.add(v1);
-        maxEdgeTest.add(v5);
-        maxEdgeTest.add(v4);
-        maxEdgeTest.add(v2);
-        maxEdgeTest.add(v3);
+        List<Vertex> maxEdgeTest1 = List.of(v1,v5,v4,v2,v3);
+        List<Vertex> sumEdgeTest1 = List.of(v1,v2,v3);
 
-        List<Vertex> sumEdgeTest = new ArrayList<>();
-        sumEdgeTest.add(v1);
-        sumEdgeTest.add(v2);
-        sumEdgeTest.add(v3);
 
-        List<Vertex> maxEdge = g.minimumCostPath(v1,v3,PathCostType.MAX_EDGE);
+        assertEquals(maxEdgeTest1, g.minimumCostPath(v1,v3,PathCostType.MAX_EDGE));
+        assertEquals(sumEdgeTest1, g.minimumCostPath(v1,v3,PathCostType.SUM_EDGES));
+        assertEquals(6, g.pathCost(g.minimumCostPath(v1,v3,PathCostType.MAX_EDGE), PathCostType.MAX_EDGE));
+        assertEquals(9, g.pathCost(g.minimumCostPath(v1,v3,PathCostType.SUM_EDGES), PathCostType.SUM_EDGES));
 
-        List<Vertex> sumEdge = g.minimumCostPath(v1,v3,PathCostType.SUM_EDGES);
+        List<Vertex> maxEdgeTest2 = List.of(v1,v5,v4,v2,v3,v7,v6);
+        List<Vertex> sumEdgeTest2 = List.of(v1,v2,v3,v7,v6);
 
-        assertEquals(maxEdgeTest, maxEdge);
-        assertEquals(sumEdgeTest, sumEdge);
-        assertEquals(6, g.pathCost(maxEdge, PathCostType.MAX_EDGE));
-        assertEquals(9, g.pathCost(sumEdge, PathCostType.SUM_EDGES));
-
-        maxEdgeTest.clear();
-        sumEdgeTest.clear();
-        maxEdge.clear();
-        sumEdge.clear();
-
-        maxEdgeTest.add(v1);
-        maxEdgeTest.add(v5);
-        maxEdgeTest.add(v4);
-        maxEdgeTest.add(v2);
-        maxEdgeTest.add(v3);
-        maxEdgeTest.add(v7);
-        maxEdgeTest.add(v6);
-
-        sumEdgeTest.add(v1);
-        sumEdgeTest.add(v2);
-        sumEdgeTest.add(v3);
-        sumEdgeTest.add(v7);
-        sumEdgeTest.add(v6);
-
-        maxEdge = g.minimumCostPath(v1,v6,PathCostType.MAX_EDGE);
-
-        assertEquals(maxEdgeTest, maxEdge);
-        assertEquals(sumEdgeTest,g.minimumCostPath(v1,v6,PathCostType.SUM_EDGES));
+        assertEquals(maxEdgeTest2, g.minimumCostPath(v1,v6,PathCostType.MAX_EDGE));
+        assertEquals(sumEdgeTest2, g.minimumCostPath(v1,v6,PathCostType.SUM_EDGES));
     }
 
     @Test
     public void diameter_1(){
-        Vertex v1 = new Vertex(1);
-        Vertex v2 = new Vertex(2);
-        Vertex v3 = new Vertex(3);
         Edge<Vertex> e1 = new Edge<>(v1, v2);
         Edge<Vertex> e2 = new Edge<>(v2, v3, 2);
 
@@ -401,15 +335,10 @@ public class AdjacencyListTests {
 
     @Test
     public void diameter_2(){
-        Vertex v1 = new Vertex(1);
-        Vertex v2 = new Vertex(2);
-        Vertex v3 = new Vertex(3);
-        Vertex v4 = new Vertex(4);
-        Vertex v5 = new Vertex(5);
+
         Edge<Vertex> e1 = new Edge<>(v1, v2);
         Edge<Vertex> e2 = new Edge<>(v2, v3, 2);
         Edge<Vertex> e3 = new Edge<>(v5, v4, 1);
-
 
         AdjacencyListGraph<Vertex, Edge<Vertex>> testGraph = new AdjacencyListGraph<>();
         testGraph.addVertex(v1);
@@ -429,15 +358,9 @@ public class AdjacencyListTests {
 
     @Test
     public void get_components(){
-        Vertex v1 = new Vertex(1);
-        Vertex v2 = new Vertex(2);
-        Vertex v3 = new Vertex(3);
-        Vertex v4 = new Vertex(4);
-        Vertex v5 = new Vertex(5);
         Edge<Vertex> e1 = new Edge<>(v1, v2);
         Edge<Vertex> e2 = new Edge<>(v2, v3, 2);
         Edge<Vertex> e3 = new Edge<>(v5, v4, 1);
-
 
         AdjacencyListGraph<Vertex, Edge<Vertex>> testGraph = new AdjacencyListGraph<>();
         testGraph.addVertex(v1);
@@ -456,4 +379,38 @@ public class AdjacencyListTests {
         test.add(innerTest2);
         assertEquals(test, testGraph.getComponents());
     }
+
+    @Test
+    public void get_center() {
+        Edge<Vertex> e1 = new Edge<>(v1, v7);
+        Edge<Vertex> e2 = new Edge<>(v1, v4);
+        Edge<Vertex> e3 = new Edge<>(v1, v2);
+        Edge<Vertex> e4 = new Edge<>(v2, v3);
+        Edge<Vertex> e5 = new Edge<>(v2, v5);
+        Edge<Vertex> e6 = new Edge<>(v4, v5);
+        Edge<Vertex> e7 = new Edge<>(v6, v3);
+
+        AdjacencyListGraph<Vertex, Edge<Vertex>> testGraph = new AdjacencyListGraph<>();
+        testGraph.addVertex(v1);
+        testGraph.addVertex(v2);
+        testGraph.addVertex(v3);
+        testGraph.addVertex(v4);
+        testGraph.addVertex(v5);
+        testGraph.addVertex(v6);
+        testGraph.addVertex(v7);
+        testGraph.addEdge(e1);
+        testGraph.addEdge(e2);
+        testGraph.addEdge(e3);
+        testGraph.addEdge(e4);
+        testGraph.addEdge(e5);
+        testGraph.addEdge(e6);
+        testGraph.addEdge(e7);
+
+        assertEquals(4, testGraph.getDiameter(PathCostType.SUM_EDGES));
+        assertEquals(1, testGraph.getDiameter(PathCostType.MAX_EDGE));
+        assertEquals(v2, testGraph.getCenter(PathCostType.SUM_EDGES));
+        assertEquals(v1, testGraph.getCenter(PathCostType.MAX_EDGE));
+
+    }
+
 }

@@ -16,9 +16,64 @@ import java.util.Set;
 public class AdjacencyMatrixGraph<V extends Vertex, E extends Edge<V>>
     implements Graph<V, E> {
 
-    /**
-     * Create a graph given a set of vertices and a set of edges.
+    /*
+     * Rep Invariant:
+     * 1) this.getVertices() does not contain null values
+     * 2) this.getEdges() does not contain null values
+     * 3) for all Vertex v in this.getVertices, this.getNeighbours().keySet does not contain null values
+     * 4) there is only one unique edge between any connected vertices
+     * 5) for all vertices in this.getVertices() each vertex has a unique id
+     * 6) for all edges, endpoints of edge must be vertices in this.getVertices
+     * 7) values in this.adjacencyMatrix must be in domain [0, Double.POSITIVE_INFINITY)
      */
+
+    private void checkRep() throws IllegalArgumentException {
+
+        List<Integer> ids = new ArrayList<>();
+        List<E> uniqueEdges = new ArrayList<>();
+
+        for (V vertex : this.getVertices()) {
+            if (vertex == null) {
+                throw new IllegalArgumentException("vertex in this.getVertices is null");
+            }
+
+            for (V vertexNeighbours : this.getNeighbours(vertex).keySet()){
+                if (vertexNeighbours == null) {
+                    throw new IllegalArgumentException("vertex in adjacencyListGraph values is null");
+                }
+            }
+
+            if (ids.contains(vertex.id())){
+                throw new IllegalArgumentException("vertex in adjacencyListGraph contains duplicate vertex");
+            }
+            ids.add(vertex.id());
+        }
+
+        for (E edge : getEdges()) {
+            if (edge == null) {
+                throw new IllegalArgumentException("edge is null");
+            }
+
+            if (uniqueEdges.contains(edge)){
+                throw new IllegalArgumentException("multiple edges between same vertices");
+            }
+            uniqueEdges.add(edge);
+
+            if (!getVertices().contains(edge.v1()) || !getVertices().contains(edge.v2())) {
+                throw new IllegalArgumentException("Edge includes vertex that is not in graph");
+            }
+        }
+
+        for (int row = 0; row < this.vertices.size(); row++) {
+            for (int col = 0; col < this.vertices.size(); col++) {
+                if (this.adjacencyMatrix[row][col] < 0) {
+                    throw new IllegalArgumentException("Negative edge cost");
+                }
+            }
+        }
+
+    }
+
 
     private final Set<V> vertices;
     private final Set<E> edges;

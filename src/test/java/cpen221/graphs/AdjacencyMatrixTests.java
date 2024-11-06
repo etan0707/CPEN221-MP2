@@ -14,12 +14,18 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class AdjacencyMatrixTests {
 
+    private final Vertex v1 = new Vertex(1);
+    private final Vertex v2 = new Vertex(2);
+    private final Vertex v3 = new Vertex(3);
+    private final Vertex v4 = new Vertex(4);
+    private final Vertex v5 = new Vertex(5);
+    private final Vertex v6 = new Vertex(6);
+    private final Vertex v7 = new Vertex(7);
+
+
     @Test
     public void has_vertex_edge() {
-        Vertex v1 = new Vertex(1);
-        Vertex v2 = new Vertex(2);
-        Vertex v3 = new Vertex(3);
-        Vertex v4 = new Vertex(4);
+
 
         Edge<Vertex> e1 = new Edge<>(v1, v2);
         Edge<Vertex> e2 = new Edge<>(v2, v3);
@@ -43,9 +49,6 @@ public class AdjacencyMatrixTests {
 
     @Test
     public void edge_length() {
-        Vertex v1 = new Vertex(1);
-        Vertex v2 = new Vertex(2);
-        Vertex v3 = new Vertex(3);
 
         Edge<Vertex> e1 = new Edge<>(v1, v2,5);
         Edge<Vertex> e2 = new Edge<>(v2, v3);
@@ -64,9 +67,6 @@ public class AdjacencyMatrixTests {
 
     @Test
     public void fetch(){
-        Vertex v1 = new Vertex(1);
-        Vertex v2 = new Vertex(2);
-        Vertex v3 = new Vertex(3);
 
         Edge<Vertex> e1 = new Edge<>(v1, v2,5);
         Edge<Vertex> e2 = new Edge<>(v2, v3);
@@ -86,9 +86,6 @@ public class AdjacencyMatrixTests {
 
     @Test
     public void get_edges() {
-        Vertex v1 = new Vertex(1);
-        Vertex v2 = new Vertex(2);
-        Vertex v3 = new Vertex(3);
 
         Edge<Vertex> e1 = new Edge<>(v1, v2,5);
         Edge<Vertex> e2 = new Edge<>(v2, v3);
@@ -107,10 +104,6 @@ public class AdjacencyMatrixTests {
 
     @Test
     public void get_neighbourhood(){
-        Vertex v1 = new Vertex(1);
-        Vertex v2 = new Vertex(2);
-        Vertex v3 = new Vertex(3);
-        Vertex v4 = new Vertex(4);
 
         Edge<Vertex> e1 = new Edge<>(v1, v2,5);
         Edge<Vertex> e2 = new Edge<>(v2, v3);
@@ -132,17 +125,13 @@ public class AdjacencyMatrixTests {
 
     @Test
     public void path_cost(){
-        Vertex v1 = new Vertex(1);
-        Vertex v2 = new Vertex(2);
-        Vertex v3 = new Vertex(3);
-        Vertex v4 = new Vertex(4);
 
         Edge<Vertex> e1 = new Edge<>(v1, v2,5);
         Edge<Vertex> e2 = new Edge<>(v2, v3, 4);
         Edge<Vertex> e3 = new Edge<>(v3, v4);
 
         Set<Edge<Vertex>> edgeSet = Set.of(e1,e2,e3);
-        Set<Vertex> vertexSet = Set.of(v1,v2,v3);
+        Set<Vertex> vertexSet = Set.of(v1,v2,v3,v4);
 
         AdjacencyMatrixGraph<Vertex, Edge<Vertex>> g = new AdjacencyMatrixGraph<>(vertexSet, edgeSet);
 
@@ -158,13 +147,6 @@ public class AdjacencyMatrixTests {
 
     @Test
     public void minimum_path_cost_1(){
-
-
-        Vertex v1 = new Vertex(1);
-        Vertex v2 = new Vertex(2);
-        Vertex v3 = new Vertex(3);
-        Vertex v4 = new Vertex(4);
-        Vertex v5 = new Vertex(5);
 
         Edge<Vertex> e1 = new Edge<>(v1, v2, 5);
         Edge<Vertex> e2 = new Edge<>(v1, v4, 9);
@@ -187,14 +169,6 @@ public class AdjacencyMatrixTests {
 
     @Test
     public void minimum_path_cost_2(){
-
-        Vertex v1 = new Vertex(1);
-        Vertex v2 = new Vertex(2);
-        Vertex v3 = new Vertex(3);
-        Vertex v4 = new Vertex(4);
-        Vertex v5 = new Vertex(5);
-        Vertex v6 = new Vertex(6);
-        Vertex v7 = new Vertex(7);
 
         Edge<Vertex> e1 = new Edge<>(v1, v2, 7);
         Edge<Vertex> e2 = new Edge<>(v1, v5, 3);
@@ -226,11 +200,6 @@ public class AdjacencyMatrixTests {
 
     @Test
     public void get_components(){
-        Vertex v1 = new Vertex(1);
-        Vertex v2 = new Vertex(2);
-        Vertex v3 = new Vertex(3);
-        Vertex v4 = new Vertex(4);
-        Vertex v5 = new Vertex(5);
         Edge<Vertex> e1 = new Edge<>(v1, v2);
         Edge<Vertex> e2 = new Edge<>(v2, v3, 2);
         Edge<Vertex> e3 = new Edge<>(v5, v4, 1);
@@ -250,9 +219,6 @@ public class AdjacencyMatrixTests {
 
     @Test
     public void diameter_1(){
-        Vertex v1 = new Vertex(1);
-        Vertex v2 = new Vertex(2);
-        Vertex v3 = new Vertex(3);
         Edge<Vertex> e1 = new Edge<>(v1, v2);
         Edge<Vertex> e2 = new Edge<>(v2, v3, 2);
 
@@ -273,11 +239,7 @@ public class AdjacencyMatrixTests {
 
     @Test
     public void diameter_2(){
-        Vertex v1 = new Vertex(1);
-        Vertex v2 = new Vertex(2);
-        Vertex v3 = new Vertex(3);
-        Vertex v4 = new Vertex(4);
-        Vertex v5 = new Vertex(5);
+
         Edge<Vertex> e1 = new Edge<>(v1, v2);
         Edge<Vertex> e2 = new Edge<>(v2, v3, 2);
         Edge<Vertex> e3 = new Edge<>(v5, v4, 1);
