@@ -258,6 +258,12 @@ public class AdjacencyListTests {
         assertFalse(testGraph.hasEdge(e2));
         assertFalse(testGraph.hasEdge(e3));
 
+        testGraph.addEdge(e3);
+        assertTrue(testGraph.hasEdge(e3));
+        testGraph.removeEdge(v3, v2);
+        assertFalse(testGraph.hasEdge(e3));
+
+        AdjacencyListGraph<Vertex, Edge<Vertex>> test = new AdjacencyListGraph<>();
 
     }
 
