@@ -31,6 +31,23 @@ public class AdjacencyListGraph<V extends Vertex, E extends Edge<V>>
      * 6) for all edges, endpoints of edge must be vertices in this.getVertices
      */
 
+
+    private Set<E> edges = new HashSet<>();
+    private Map<V, Set<V>> adjacencyList = new HashMap<>();
+
+    /*
+    Abstract Function:
+
+    For edge in edges, adjacencyList.get(edge.v1()) contains edge.v2().
+
+    */
+
+    /* === TASK 1 === */
+
+    /**
+     * Checks for correct class representation
+     * @throws IllegalArgumentException
+     */
     private void checkRep() throws IllegalArgumentException {
 
         List<Integer> ids = new ArrayList<>();
@@ -70,13 +87,6 @@ public class AdjacencyListGraph<V extends Vertex, E extends Edge<V>>
             }
         }
     }
-
-
-    private Set<E> edges = new HashSet<>();
-    private Map<V, Set<V>> adjacencyList = new HashMap<>();
-
-    /* === TASK 1 === */
-
 
     /**
      * returns true if vertex v exists in graph and false otherwise.

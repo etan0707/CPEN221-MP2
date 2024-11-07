@@ -35,6 +35,48 @@ public class AdjacencyMatrixGraph<V extends Vertex, E extends Edge<V>>
      * 7) values in this.adjacencyMatrix must be in domain [0, Double.POSITIVE_INFINITY)
      */
 
+    private final Set<V> vertices;
+    private final Set<E> edges;
+    private final Double[][] adjacencyMatrix;
+    private List<V> ref;
+
+    /*
+    Abstract Function:
+
+    For vertex i and vertex j in vertices, adjacencyMatrix[ref.indexOf(i)][ref.indexOf(j)] is the
+    length of edge containing i and j as endpoints. If i == j, [ref.indexOf(i)][ref.indexOf(j)]
+    is zero. Else, if edge is not in edges, value of
+    adjacencyMatrix[ref.indexOf(i)][ref.indexOf(j)] is Double.POSITIVE.INFINITY.
+     */
+
+
+    public AdjacencyMatrixGraph(Set<V> vertices, Set<E> edges) {
+        this.vertices = new HashSet<>(vertices);
+        this.edges = new HashSet<>(edges);
+        ref = new ArrayList<>(this.vertices);
+        this.ref = Collections.unmodifiableList(ref);
+
+        Double[][] tempMatrix = new Double[vertices.size()][vertices.size()];
+
+        for (int row = 0; row < vertices.size(); row++) {
+            for (int col = 0; col < vertices.size(); col++) {
+                if (row == col) {
+                    tempMatrix[row][col] = 0.0;
+                } else if (hasEdge(ref.get(row), ref.get(col))) {
+                    tempMatrix[row][col] = getEdge(ref.get(row), ref.get(col)).length();
+                } else {
+                    tempMatrix[row][col] = Double.POSITIVE_INFINITY;
+                }
+            }
+        }
+
+        this.adjacencyMatrix = tempMatrix;
+    }
+
+    /**
+     * Checks for correct class representation
+     * @throws IllegalArgumentException
+     */
     private void checkRep() throws IllegalArgumentException {
 
         List<Integer> ids = new ArrayList<>();
@@ -81,35 +123,6 @@ public class AdjacencyMatrixGraph<V extends Vertex, E extends Edge<V>>
                 }
             }
         }
-    }
-
-
-    private final Set<V> vertices;
-    private final Set<E> edges;
-    private final Double[][] adjacencyMatrix;
-    private List<V> ref;
-
-    public AdjacencyMatrixGraph(Set<V> vertices, Set<E> edges) {
-        this.vertices = new HashSet<>(vertices);
-        this.edges = new HashSet<>(edges);
-        ref = new ArrayList<>(this.vertices);
-        this.ref = Collections.unmodifiableList(ref);
-
-        Double[][] tempMatrix = new Double[vertices.size()][vertices.size()];
-
-        for (int row = 0; row < vertices.size(); row++) {
-            for (int col = 0; col < vertices.size(); col++) {
-                if (row == col) {
-                    tempMatrix[row][col] = 0.0;
-                } else if (hasEdge(ref.get(row), ref.get(col))) {
-                    tempMatrix[row][col] = getEdge(ref.get(row), ref.get(col)).length();
-                } else {
-                    tempMatrix[row][col] = Double.POSITIVE_INFINITY;
-                }
-            }
-        }
-
-        this.adjacencyMatrix = tempMatrix;
     }
 
     /**
