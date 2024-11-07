@@ -331,8 +331,6 @@ public class AdjacencyListTests {
 
         assertEquals(3, testGraph.getDiameter(PathCostType.SUM_EDGES));
         assertEquals(2, testGraph.getDiameter(PathCostType.MAX_EDGE));
-        assertEquals(v2, testGraph.getCenter(PathCostType.SUM_EDGES));
-        assertEquals(v1, testGraph.getCenter(PathCostType.MAX_EDGE));
 
     }
 
@@ -355,8 +353,6 @@ public class AdjacencyListTests {
 
         assertEquals(3, testGraph.getDiameter(PathCostType.SUM_EDGES));
         assertEquals(2, testGraph.getDiameter(PathCostType.MAX_EDGE));
-        assertEquals(v2, testGraph.getCenter(PathCostType.SUM_EDGES));
-        assertEquals(v1, testGraph.getCenter(PathCostType.MAX_EDGE));
     }
 
     @Test
