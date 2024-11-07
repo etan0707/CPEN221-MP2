@@ -64,6 +64,7 @@ public class AdjacencyMatrixTests {
         assertEquals(5, g.edgeLength(v1, v2));
         assertEquals(5, g.edgeLength(v2, v1));
         assertEquals(0, g.edgeLength(v1, v3));
+        assertEquals(0, g.edgeLength(v4, v1));
         assertEquals(6, g.edgeLengthSum());
     }
 

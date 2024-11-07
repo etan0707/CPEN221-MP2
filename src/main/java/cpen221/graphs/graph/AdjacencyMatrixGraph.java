@@ -81,7 +81,6 @@ public class AdjacencyMatrixGraph<V extends Vertex, E extends Edge<V>>
                 }
             }
         }
-
     }
 
 
@@ -172,12 +171,7 @@ public class AdjacencyMatrixGraph<V extends Vertex, E extends Edge<V>>
             return 0;
         }
 
-        for (E edge : edges) {
-            if (edge.distinctVertex(v1) == v2) {
-                return edge.length();
-            }
-        }
-        return 0;
+        return adjacencyMatrix[ref.indexOf(v1)][ref.indexOf(v2)];
     }
 
     /**
